@@ -1,0 +1,98 @@
+<svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lab network topology: five virtual machines connected through a VMware Host-only virtual switch VMnet2 on subnet 192.168.47.0/24, with the host machine providing DHCP to that switch.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #1a1a2e; }
+    .title { font-size: 20px; font-weight: bold; }
+    .subtitle { font-size: 13px; fill: #555; }
+    .node-label { font-size: 14px; font-weight: bold; }
+    .node-sub { font-size: 11px; fill: #333; }
+    .link-label { font-size: 11px; fill: #444; }
+  </style>
+
+  <rect x="0" y="0" width="900" height="560" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="450" y="30" text-anchor="middle" class="title">Project 4 – Lab Network Topology</text>
+  <text x="450" y="50" text-anchor="middle" class="subtitle">VMware Workstation · Host-only virtual network (VMnet2) · 192.168.47.0/24</text>
+
+  <!-- Host machine -->
+  <g>
+    <rect x="370" y="80" width="160" height="50" rx="8" fill="#eef2ff" stroke="#3b3b6d" stroke-width="2"/>
+    <text x="450" y="101" text-anchor="middle" class="node-label">Host Machine</text>
+    <text x="450" y="118" text-anchor="middle" class="node-sub">VMware Workstation + DHCP service</text>
+  </g>
+
+  <!-- Line host -> switch -->
+  <line x1="450" y1="130" x2="450" y2="175" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="462" y="155" class="link-label">provides DHCP</text>
+
+  <!-- Virtual switch -->
+  <g>
+    <rect x="330" y="178" width="240" height="46" rx="8" fill="#fff7e6" stroke="#b8860b" stroke-width="2"/>
+    <text x="450" y="198" text-anchor="middle" class="node-label">VMnet2 (Host-only)</text>
+    <text x="450" y="214" text-anchor="middle" class="node-sub">Subnet 192.168.47.0/24 · Gateway .2</text>
+  </g>
+
+  <!-- 5 VM nodes -->
+  <!-- Positions along a row, each connected up to the switch -->
+  <!-- Kali -->
+  <g>
+    <line x1="120" y1="310" x2="402" y2="224" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="40" y="310" width="160" height="66" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+    <text x="120" y="332" text-anchor="middle" class="node-label">Kali Linux</text>
+    <text x="120" y="349" text-anchor="middle" class="node-sub">192.168.47.128</text>
+    <text x="120" y="364" text-anchor="middle" class="node-sub">Attacker / Scan host</text>
+  </g>
+
+  <!-- Metasploitable -->
+  <g>
+    <line x1="280" y1="310" x2="428" y2="224" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="200" y="310" width="160" height="66" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+    <text x="280" y="332" text-anchor="middle" class="node-label">Metasploitable</text>
+    <text x="280" y="349" text-anchor="middle" class="node-sub">192.168.47.130</text>
+    <text x="280" y="364" text-anchor="middle" class="node-sub">Target (vulnerable)</text>
+  </g>
+
+  <!-- Windows Server / DC -->
+  <g>
+    <line x1="450" y1="310" x2="450" y2="224" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="370" y="310" width="160" height="66" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+    <text x="450" y="328" text-anchor="middle" class="node-label">Windows Server 2025</text>
+    <text x="450" y="346" text-anchor="middle" class="node-sub">192.168.47.131</text>
+    <text x="450" y="361" text-anchor="middle" class="node-sub">Domain Controller (lab.local)</text>
+  </g>
+
+  <!-- Ubuntu -->
+  <g>
+    <line x1="620" y1="310" x2="472" y2="224" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="540" y="310" width="160" height="66" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+    <text x="620" y="332" text-anchor="middle" class="node-label">Ubuntu 64-bit</text>
+    <text x="620" y="349" text-anchor="middle" class="node-sub">192.168.47.132</text>
+    <text x="620" y="364" text-anchor="middle" class="node-sub">Linux member host</text>
+  </g>
+
+  <!-- Windows Client -->
+  <g>
+    <line x1="780" y1="310" x2="498" y2="224" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="700" y="310" width="160" height="66" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+    <text x="780" y="332" text-anchor="middle" class="node-label">Windows Client</text>
+    <text x="780" y="349" text-anchor="middle" class="node-sub">192.168.47.133</text>
+    <text x="780" y="364" text-anchor="middle" class="node-sub">Domain-joined workstation</text>
+  </g>
+
+  <!-- Legend / notes box -->
+  <g>
+    <rect x="40" y="410" width="820" height="130" rx="8" fill="#fafafa" stroke="#999" stroke-width="1"/>
+    <text x="56" y="432" class="node-label" font-size="13">Notes</text>
+    <text x="56" y="454" class="node-sub" font-size="12">• All five VMs attach to the same isolated Host-only switch (VMnet2) — no bridge to the physical/campus network.</text>
+    <text x="56" y="474" class="node-sub" font-size="12">• The host machine's VMware DHCP service assigns addresses in 192.168.47.0/24 to every VM on this switch.</text>
+    <text x="56" y="494" class="node-sub" font-size="12">• Windows Server 2025 runs AD DS as Domain Controller for domain lab.local (DNS also hosted here, 127.0.0.1).</text>
+    <text x="56" y="514" class="node-sub" font-size="12">• Kali Linux is the scanning/attacker workstation; Metasploitable is the primary intentionally-vulnerable target.</text>
+  </g>
+
+</svg>
